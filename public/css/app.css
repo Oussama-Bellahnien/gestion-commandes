@@ -1,0 +1,737 @@
+/* ==========================================================================
+   app.css — socle commun aux deux identites visuelles
+   (jetons de design, formulaires, tableaux, badges, alertes, animations)
+   ========================================================================== */
+
+:root {
+    /* Couleur d'accent : surchargee par admin.css et shop.css */
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --accent-strong: #4338ca;
+    --accent-contrast: #ffffff;
+
+    /* Neutres */
+    --ink-900: #0f172a;
+    --ink-800: #1e293b;
+    --ink-700: #334155;
+    --ink-600: #475569;
+    --ink-500: #64748b;
+    --ink-400: #94a3b8;
+    --ink-300: #cbd5e1;
+    --ink-200: #e2e8f0;
+    --ink-100: #f1f5f9;
+    --ink-50: #f8fafc;
+
+    /* Etats */
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --info: #0284c7;
+    --info-soft: #f0f9ff;
+
+    /* Formes et ombres */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 22px;
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, .06);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, .08), 0 1px 2px rgba(15, 23, 42, .04);
+    --shadow-md: 0 8px 20px -6px rgba(15, 23, 42, .12), 0 2px 6px rgba(15, 23, 42, .05);
+    --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, .22);
+
+    --t-fast: .15s ease;
+    --t-base: .25s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--ink-700);
+    font-size: .94rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ink-900);
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+
+a {
+    text-decoration: none;
+    transition: color var(--t-fast);
+}
+
+/* Accessibilite : focus toujours visible */
+:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Barres de defilement discretes */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink-300); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-400); background-clip: content-box; }
+
+/* --------------------------------------------------------------------------
+   Cartes
+   -------------------------------------------------------------------------- */
+
+.ui-card {
+    background: #fff;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--t-base), transform var(--t-base), border-color var(--t-base);
+}
+
+.ui-card--hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--ink-300);
+}
+
+.ui-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.35rem;
+    border-bottom: 1px solid var(--ink-200);
+}
+
+.ui-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.ui-card__title i { color: var(--accent); }
+
+.ui-card__body { padding: 1.35rem; }
+
+/* --------------------------------------------------------------------------
+   Boutons
+   -------------------------------------------------------------------------- */
+
+.btn {
+    --bs-btn-font-weight: 600;
+    border-radius: var(--r-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    transition: all var(--t-fast);
+}
+
+.btn i { font-size: 1.02em; line-height: 1; }
+
+.btn:active { transform: translateY(1px); }
+
+.btn-accent {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: var(--shadow-xs);
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--accent-contrast);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-soft {
+    background: var(--accent-soft);
+    border: 1px solid transparent;
+    color: var(--accent-strong);
+}
+
+.btn-soft:hover {
+    background: color-mix(in srgb, var(--accent) 18%, #fff);
+    color: var(--accent-strong);
+}
+
+.btn-ghost {
+    background: #fff;
+    border: 1px solid var(--ink-200);
+    color: var(--ink-700);
+}
+
+.btn-ghost:hover {
+    background: var(--ink-50);
+    border-color: var(--ink-300);
+    color: var(--ink-900);
+}
+
+/* Bouton d'action carre utilise dans les tableaux */
+.btn-icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: var(--r-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink-200);
+    background: #fff;
+    color: var(--ink-600);
+    transition: all var(--t-fast);
+}
+
+.btn-icon:hover { background: var(--ink-100); color: var(--ink-900); border-color: var(--ink-300); }
+.btn-icon--accent:hover { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent); }
+.btn-icon--danger:hover { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); }
+
+/* --------------------------------------------------------------------------
+   Formulaires
+   -------------------------------------------------------------------------- */
+
+.form-label {
+    font-weight: 600;
+    font-size: .82rem;
+    color: var(--ink-700);
+    margin-bottom: .38rem;
+    letter-spacing: .01em;
+}
+
+.form-label .req { color: var(--bad); margin-left: .15rem; }
+
+.form-control,
+.form-select {
+    border: 1px solid var(--ink-200);
+    border-radius: var(--r-sm);
+    padding: .58rem .8rem;
+    font-size: .92rem;
+    color: var(--ink-900);
+    background-color: #fff;
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.form-control::placeholder { color: var(--ink-400); }
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--bad);
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .14);
+}
+
+.invalid-feedback {
+    font-size: .8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    margin-top: .3rem;
+}
+
+.form-text { font-size: .79rem; color: var(--ink-500); }
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.input-group-text {
+    background: var(--ink-100);
+    border-color: var(--ink-200);
+    color: var(--ink-600);
+    font-size: .86rem;
+    font-weight: 600;
+}
+
+/* Zone de depot d'image */
+.image-drop {
+    border: 2px dashed var(--ink-300);
+    border-radius: var(--r-md);
+    padding: 1.4rem;
+    text-align: center;
+    background: var(--ink-50);
+    cursor: pointer;
+    transition: all var(--t-base);
+}
+
+.image-drop:hover,
+.image-drop.is-dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.image-drop i { font-size: 1.8rem; color: var(--ink-400); }
+.image-drop:hover i { color: var(--accent); }
+
+.image-preview {
+    max-height: 190px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--ink-200);
+    object-fit: contain;
+    background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Tableaux
+   -------------------------------------------------------------------------- */
+
+.ui-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--r-lg);
+}
+
+.ui-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .89rem;
+}
+
+.ui-table thead th {
+    background: var(--ink-50);
+    color: var(--ink-500);
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: .78rem 1rem;
+    border-bottom: 1px solid var(--ink-200);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.ui-table tbody td {
+    padding: .8rem 1rem;
+    border-bottom: 1px solid var(--ink-100);
+    vertical-align: middle;
+    color: var(--ink-700);
+}
+
+.ui-table tbody tr { transition: background var(--t-fast); }
+.ui-table tbody tr:hover { background: var(--ink-50); }
+.ui-table tbody tr:last-child td { border-bottom: 0; }
+
+.ui-table .cell-strong { font-weight: 650; color: var(--ink-900); }
+.ui-table .cell-muted { color: var(--ink-500); font-size: .84rem; }
+.ui-table .cell-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Vignette produit dans les listes */
+.thumb {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--ink-200);
+    background: var(--ink-100);
+    flex: 0 0 auto;
+}
+
+.thumb--lg { width: 64px; height: 64px; border-radius: 12px; }
+
+/* --------------------------------------------------------------------------
+   Badges
+   -------------------------------------------------------------------------- */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .32rem;
+    padding: .24rem .6rem;
+    border-radius: 99px;
+    font-size: .75rem;
+    font-weight: 650;
+    line-height: 1.4;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.chip i { font-size: .85em; }
+
+.chip--success { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 22%, transparent); }
+.chip--warning { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+.chip--danger  { background: var(--bad-soft); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 22%, transparent); }
+.chip--info    { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 22%, transparent); }
+.chip--accent  { background: var(--accent-soft); color: var(--accent-strong); border-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+.chip--muted   { background: var(--ink-100); color: var(--ink-600); border-color: var(--ink-200); }
+
+/* Pastille de statut */
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    background: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Alertes (notifications de succes et d'erreur)
+   -------------------------------------------------------------------------- */
+
+.flash-stack {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1080;
+    width: min(400px, calc(100vw - 2rem));
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    pointer-events: none;
+}
+
+.flash {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: .85rem 1rem;
+    border-radius: var(--r-md);
+    background: #fff;
+    border: 1px solid var(--ink-200);
+    border-left: 4px solid var(--ink-400);
+    box-shadow: var(--shadow-lg);
+    animation: flash-in .32s cubic-bezier(.2, .9, .3, 1.3);
+}
+
+.flash.is-leaving { animation: flash-out .25s ease forwards; }
+
+.flash__icon { font-size: 1.15rem; line-height: 1.3; flex: 0 0 auto; }
+.flash__body { flex: 1 1 auto; font-size: .87rem; color: var(--ink-700); }
+.flash__title { font-weight: 700; color: var(--ink-900); font-size: .89rem; display: block; margin-bottom: .1rem; }
+
+.flash__close {
+    border: 0;
+    background: transparent;
+    color: var(--ink-400);
+    font-size: 1.05rem;
+    line-height: 1;
+    padding: .1rem;
+    cursor: pointer;
+    transition: color var(--t-fast);
+}
+
+.flash__close:hover { color: var(--ink-700); }
+
+.flash--success { border-left-color: var(--ok); }
+.flash--success .flash__icon { color: var(--ok); }
+.flash--error { border-left-color: var(--bad); }
+.flash--error .flash__icon { color: var(--bad); }
+.flash--warning { border-left-color: var(--warn); }
+.flash--warning .flash__icon { color: var(--warn); }
+.flash--info { border-left-color: var(--info); }
+.flash--info .flash__icon { color: var(--info); }
+
+@keyframes flash-in {
+    from { opacity: 0; transform: translateX(24px) scale(.97); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes flash-out {
+    to { opacity: 0; transform: translateX(24px); height: 0; margin: 0; padding-top: 0; padding-bottom: 0; }
+}
+
+/* Bandeau d'erreurs de validation */
+.validation-box {
+    background: var(--bad-soft);
+    border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent);
+    border-radius: var(--r-md);
+    padding: .9rem 1.1rem;
+    color: #991b1b;
+    font-size: .87rem;
+}
+
+.validation-box ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+
+/* --------------------------------------------------------------------------
+   Etat vide
+   -------------------------------------------------------------------------- */
+
+.empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--ink-500);
+}
+
+.empty__icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: var(--ink-100);
+    color: var(--ink-400);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+}
+
+.empty h5 { color: var(--ink-800); margin-bottom: .35rem; font-size: 1rem; }
+.empty p { font-size: .88rem; margin-bottom: 1.1rem; }
+
+/* --------------------------------------------------------------------------
+   Modales de confirmation
+   -------------------------------------------------------------------------- */
+
+.modal-content {
+    border: 0;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header { border-bottom: 1px solid var(--ink-200); padding: 1.1rem 1.35rem; }
+.modal-body { padding: 1.35rem; }
+.modal-footer { border-top: 1px solid var(--ink-200); padding: .9rem 1.35rem; }
+
+.modal-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex: 0 0 auto;
+}
+
+.modal-icon--danger { background: var(--bad-soft); color: var(--bad); }
+
+/* --------------------------------------------------------------------------
+   Pagination
+   -------------------------------------------------------------------------- */
+
+.pagination { margin: 0; gap: .25rem; }
+
+.page-link {
+    border: 1px solid var(--ink-200);
+    border-radius: var(--r-sm) !important;
+    color: var(--ink-600);
+    font-size: .85rem;
+    font-weight: 600;
+    padding: .38rem .7rem;
+    transition: all var(--t-fast);
+}
+
+.page-link:hover { background: var(--ink-100); color: var(--ink-900); border-color: var(--ink-300); }
+
+.page-item.active .page-link {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+}
+
+.page-item.disabled .page-link { color: var(--ink-300); background: #fff; }
+
+/* --------------------------------------------------------------------------
+   Barre de filtres
+   -------------------------------------------------------------------------- */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+}
+
+.filter-bar .form-control,
+.filter-bar .form-select { min-width: 150px; }
+
+.tab-pills {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap;
+}
+
+.tab-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .42rem .85rem;
+    border-radius: 99px;
+    font-size: .83rem;
+    font-weight: 600;
+    color: var(--ink-600);
+    background: #fff;
+    border: 1px solid var(--ink-200);
+    transition: all var(--t-fast);
+}
+
+.tab-pill:hover { background: var(--ink-50); color: var(--ink-900); }
+
+.tab-pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+}
+
+.tab-pill__count {
+    background: rgba(15, 23, 42, .08);
+    border-radius: 99px;
+    padding: .02rem .42rem;
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+.tab-pill.is-active .tab-pill__count { background: rgba(255, 255, 255, .25); }
+
+/* --------------------------------------------------------------------------
+   Barre de progression du stock
+   -------------------------------------------------------------------------- */
+
+.meter {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--ink-200);
+    overflow: hidden;
+}
+
+.meter__fill { height: 100%; border-radius: 99px; transition: width var(--t-base); }
+.meter__fill--success { background: var(--ok); }
+.meter__fill--warning { background: var(--warn); }
+.meter__fill--danger { background: var(--bad); }
+
+/* --------------------------------------------------------------------------
+   Selecteur de quantite
+   -------------------------------------------------------------------------- */
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: #fff;
+}
+
+.qty__btn {
+    width: 34px;
+    height: 36px;
+    border: 0;
+    background: #fff;
+    color: var(--ink-600);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--t-fast);
+}
+
+.qty__btn:hover:not(:disabled) { background: var(--ink-100); color: var(--ink-900); }
+.qty__btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.qty__input {
+    width: 52px;
+    height: 36px;
+    border: 0;
+    border-left: 1px solid var(--ink-200);
+    border-right: 1px solid var(--ink-200);
+    text-align: center;
+    font-weight: 650;
+    font-size: .9rem;
+    color: var(--ink-900);
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+}
+
+.qty__input::-webkit-outer-spin-button,
+.qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty__input:focus { outline: none; background: var(--accent-soft); }
+
+/* --------------------------------------------------------------------------
+   Fil d'Ariane et en-tetes de page
+   -------------------------------------------------------------------------- */
+
+.crumbs {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8rem;
+    color: var(--ink-500);
+    margin-bottom: .45rem;
+    flex-wrap: wrap;
+}
+
+.crumbs a { color: var(--ink-500); }
+.crumbs a:hover { color: var(--accent); }
+.crumbs i { font-size: .7rem; opacity: .6; }
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-head h1 {
+    font-size: 1.5rem;
+    margin: 0 0 .15rem;
+}
+
+.page-head p { margin: 0; color: var(--ink-500); font-size: .88rem; }
+
+/* --------------------------------------------------------------------------
+   Animations d'apparition
+   -------------------------------------------------------------------------- */
+
+.fade-up {
+    animation: fade-up .45s cubic-bezier(.25, .8, .35, 1) both;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Impression
+   -------------------------------------------------------------------------- */
+
+@media print {
+    .no-print, .flash-stack, .admin-sidebar, .admin-topbar, .shop-nav, .shop-footer { display: none !important; }
+    .admin-main, .admin-content { margin: 0 !important; padding: 0 !important; }
+    .ui-card { box-shadow: none; border-color: #ddd; }
+    body { background: #fff; }
+}
