@@ -1,5 +1,7 @@
 # ShopManager — Gestion des produits, des catégories et des commandes
 
+[![GitHub](https://img.shields.io/badge/GitHub-Oussama--Bellahnien-181717?logo=github)](https://github.com/Oussama-Bellahnien)
+
 Application Web développée avec **Laravel 12**, **PHP 8.2**, **MySQL** et **Blade**, dans le
 cadre du module *Architecture logicielle et développement web full stack*
 (1ère année, cycle d'Ingénierie Informatique et Systèmes Intelligents).
@@ -27,6 +29,7 @@ L'application propose deux espaces distincts :
 10. [Règles de gestion du stock](#11-règles-de-gestion-du-stock)
 11. [Commandes utiles](#12-commandes-utiles)
 12. [Dépannage](#13-dépannage)
+13. [Dépôt GitHub](#15-dépôt-github)
 
 ---
 
@@ -55,7 +58,7 @@ Ouvrez le **panneau de contrôle XAMPP** et démarrez **Apache** et **MySQL**.
 ### 3.2. Récupérer le projet
 
 ```bash
-git clone <URL-DU-DEPOT-GITHUB> gestion-commandes
+git clone https://github.com/Oussama-Bellahnien/gestion-commandes.git gestion-commandes
 cd gestion-commandes
 ```
 
@@ -468,3 +471,29 @@ php artisan serve
 - **Chart.js 4.4** (graphiques du tableau de bord, CDN)
 - **CSS3** maison : deux identités visuelles distinctes (administration / boutique)
 - **JavaScript** natif (aucun framework front-end)
+
+---
+
+## 15. Dépôt GitHub
+
+| | |
+|---|---|
+| **Auteur** | Oussama Bellahnien |
+| **Profil GitHub** | <https://github.com/Oussama-Bellahnien> |
+| **Dépôt du projet** | <https://github.com/Oussama-Bellahnien/gestion-commandes> |
+
+### Publier le projet sur GitHub
+
+1. Créez un dépôt vide nommé `gestion-commandes` sur <https://github.com/Oussama-Bellahnien>
+   (sans README, sans `.gitignore`, sans licence : le projet en contient déjà).
+2. Depuis la racine du projet :
+
+```bash
+git remote add origin https://github.com/Oussama-Bellahnien/gestion-commandes.git
+git branch -M main
+git push -u origin main
+```
+
+> Le fichier `.env` est volontairement exclu du suivi Git (voir `.gitignore`) car il
+> contient le mot de passe de la base de données. Seul `.env.example`, sans aucun
+> secret, est versionné.
