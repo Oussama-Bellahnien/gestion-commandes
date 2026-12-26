@@ -6,7 +6,7 @@
 
     <title>@yield('title', 'Connexion') &middot; {{ config('app.name') }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/placeholder.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
     {{-- Colonne de presentation --}}
     <section class="auth-visual">
         <a href="{{ route('shop.home') }}" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-            <span class="shop-brand__mark"><x-logo size="22" /></span>
+            <span class="shop-brand__mark"><i class="bi bi-bag-check"></i></span>
             <span class="fw-bold fs-5">{{ config('app.name') }}</span>
         </a>
 

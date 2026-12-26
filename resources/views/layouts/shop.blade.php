@@ -8,7 +8,7 @@
 
     <title>@yield('title', 'Boutique') &middot; {{ config('app.name') }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/placeholder.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
     <div class="container-xl d-flex align-items-center gap-3">
 
         <a href="{{ route('shop.home') }}" class="shop-brand">
-            <span class="shop-brand__mark"><x-logo size="22" /></span>
+            <span class="shop-brand__mark"><i class="bi bi-bag-check"></i></span>
             <span class="d-none d-sm-block">
                 <span class="shop-brand__name d-block">{{ config('app.name') }}</span>
                 <span class="shop-brand__sub">Boutique en ligne</span>
@@ -171,7 +171,7 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="shop-brand__mark"><x-logo size="22" /></span>
+                    <span class="shop-brand__mark"><i class="bi bi-bag-check"></i></span>
                     <span class="text-white fw-bold fs-5">{{ config('app.name') }}</span>
                 </div>
                 <p style="font-size:.87rem;max-width:34ch">

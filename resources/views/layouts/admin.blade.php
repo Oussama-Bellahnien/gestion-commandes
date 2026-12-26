@@ -7,7 +7,7 @@
 
     <title>@yield('title', 'Administration') &middot; {{ config('app.name') }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/placeholder.svg') }}">
 
     {{-- Polices --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 <aside class="admin-sidebar" id="adminSidebar">
 
     <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-        <span class="admin-brand__mark"><x-logo size="21" /></span>
+        <span class="admin-brand__mark"><i class="bi bi-boxes"></i></span>
         <span class="admin-brand__text">
             <span class="admin-brand__name">{{ config('app.name') }}</span>
             <span class="admin-brand__sub">Administration</span>
