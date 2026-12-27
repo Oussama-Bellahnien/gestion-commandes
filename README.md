@@ -192,6 +192,17 @@ ces identifiants pour la démonstration.
 - Page de confirmation avec référence de commande
 - Historique et suivi des commandes personnelles
 
+### 5.3. Mon profil (`/profil`, administrateur et client)
+
+- Photo de profil : téléversement (JPG, PNG, WEBP), aperçu immédiat,
+  glisser-déposer, suppression avec modale de confirmation
+- **Avatar généré automatiquement** tant qu'aucune photo n'a été téléversée :
+  initiales sur un disque coloré, la couleur étant déduite de l'adresse e-mail
+  (`App\Support\AvatarImage`) — aucun service externe, aucun fichier à prévoir
+- Modification du nom et de l'adresse e-mail (unicité vérifiée)
+- Changement de mot de passe facultatif, avec confirmation
+- Le rôle n'est jamais modifiable depuis le formulaire
+
 ---
 
 ## 6. Modèle de données
@@ -209,7 +220,7 @@ ces identifiants pour la démonstration.
 ### Colonnes principales
 
 ```
-users          : id, name, email, password, role(enum admin|user), timestamps
+users          : id, name, email, password, role(enum admin|user), avatar(nullable), timestamps
 categories     : id, name(unique), slug(unique), description, timestamps
 products       : id, category_id(FK), name, slug(unique), description, image,
                  price(decimal 10,2), quantity(unsigned int), is_active(bool), timestamps
@@ -359,6 +370,13 @@ routes/
 | GET | `/produits` | `shop.products.index` |
 | GET | `/produits/{product}` | `shop.products.show` |
 | GET | `/categories/{category}` | `shop.categories.show` |
+
+### Profil (authentifié)
+| Méthode | URI | Nom |
+|---|---|---|
+| GET | `/profil` | `profile.edit` |
+| PUT | `/profil` | `profile.update` |
+| DELETE | `/profil/avatar` | `profile.avatar.destroy` |
 
 ### Panier et commandes (authentifié)
 | Méthode | URI | Nom |

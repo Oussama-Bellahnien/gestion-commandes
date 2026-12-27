@@ -118,7 +118,7 @@
         {{-- Menu utilisateur --}}
         <div class="dropdown">
             <button class="user-chip" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="avatar">{{ auth()->user()->initials }}</span>
+                <x-avatar :user="auth()->user()" />
                 <span class="user-chip__text text-start">
                     <span class="user-chip__name d-block">{{ auth()->user()->name }}</span>
                     <span class="user-chip__role">Administrateur</span>
@@ -131,6 +131,7 @@
                     <div class="fw-semibold" style="font-size:.85rem">{{ auth()->user()->name }}</div>
                     <div class="text-muted" style="font-size:.76rem">{{ auth()->user()->email }}</div>
                 </li>
+                <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person-badge"></i> Mon profil</a></li>
                 <li><a class="dropdown-item" href="{{ route('shop.home') }}"><i class="bi bi-shop"></i> Aller a la boutique</a></li>
                 <li><a class="dropdown-item" href="{{ route('admin.orders.index') }}"><i class="bi bi-receipt"></i> Commandes</a></li>
                 <li><hr class="dropdown-divider"></li>

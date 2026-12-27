@@ -25,3 +25,4 @@ Thumbs.db
 
 # Images de produits televersees (regenerees par les seeders)
 /storage/app/public/products
+/storage/app/public/avatars

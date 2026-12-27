@@ -100,7 +100,7 @@
 
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
-                                        <span class="avatar avatar--sm">{{ $order->user?->initials ?? '?' }}</span>
+                                        <x-avatar :user="$order->user" size="sm" />
                                         <div>
                                             <div class="cell-strong">{{ Str::limit($order->customer_name, 20) }}</div>
                                             <div class="cell-muted">{{ $order->user?->email }}</div>

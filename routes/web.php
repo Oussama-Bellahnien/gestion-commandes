@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\HomeController;
 use App\Http\Controllers\Shop\OrderController as ShopOrderController;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 | Quatre ensembles de routes :
 |   1. Authentification   : connexion, inscription, deconnexion ;
 |   2. Boutique publique  : accueil, catalogue, fiche produit ;
-|   3. Espace client      : panier et commandes (middleware "auth") ;
+|   3. Espace connecte    : profil, panier et commandes (middleware "auth") ;
 |   4. Administration     : /admin/* (middlewares "auth" + "admin").
 |
 */
@@ -53,10 +54,17 @@ Route::get('/produits/{product}', [ShopProductController::class, 'show'])->name(
 Route::get('/categories/{category}', [ShopProductController::class, 'index'])->name('shop.categories.show');
 
 /* -------------------------------------------------------------------------
- | 3. Espace client authentifie : panier et commandes
+ | 3. Espace authentifie : profil, panier et commandes
  * -----------------------------------------------------------------------*/
 
 Route::middleware('auth')->group(function () {
+
+    // Profil de l'utilisateur connecte (administrateur comme client)
+    Route::prefix('profil')->name('profile.')->group(function () {
+        Route::get('/', [ProfileController::class, 'edit'])->name('edit');
+        Route::put('/', [ProfileController::class, 'update'])->name('update');
+        Route::delete('/avatar', [ProfileController::class, 'destroyAvatar'])->name('avatar.destroy');
+    });
 
     // Panier
     Route::prefix('panier')->name('shop.cart.')->group(function () {

@@ -157,7 +157,7 @@
 
                 <div class="ui-card__body">
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="avatar avatar--lg">{{ $order->user?->initials ?? '?' }}</span>
+                        <x-avatar :user="$order->user" size="lg" />
                         <div>
                             <div class="fw-bold">{{ $order->customer_name }}</div>
                             <div style="font-size:.82rem;color:var(--ink-500)">

@@ -735,3 +735,91 @@ a {
     .ui-card { box-shadow: none; border-color: #ddd; }
     body { background: #fff; }
 }
+
+/* --------------------------------------------------------------------------
+ | Menu utilisateur : avatar, pastille et menu deroulant
+ |
+ | Ces regles sont partagees par les trois layouts (administration, boutique
+ | et authentification). Elles vivaient auparavant dans admin.css, que la
+ | boutique ne charge pas : le menu y apparaissait donc sans aucun style.
+ * -----------------------------------------------------------------------*/
+
+/* Menu utilisateur */
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    flex: 0 0 auto;
+}
+
+.avatar--sm { width: 30px; height: 30px; font-size: .7rem; }
+.avatar--lg { width: 48px; height: 48px; font-size: .95rem; }
+.avatar--xl { width: 96px; height: 96px; font-size: 1.6rem; }
+
+/* Avatar affiche sous forme d'image : photo televersee ou SVG genere */
+.avatar--img {
+    object-fit: cover;
+    background: var(--ink-200);
+    display: block;
+}
+
+/* Le nom ne doit jamais pousser la pastille hors de la barre */
+.user-chip__text { min-width: 0; max-width: 11rem; }
+.user-chip__name,
+.user-chip__role {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Bloc photo de la page Mon profil */
+.avatar-field {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .3rem .55rem .3rem .3rem;
+    border-radius: 99px;
+    border: 1px solid var(--ink-200);
+    background: #fff;
+    transition: all var(--t-fast);
+}
+
+.user-chip:hover { border-color: var(--ink-300); box-shadow: var(--shadow-xs); }
+.user-chip__name { font-size: .83rem; font-weight: 650; color: var(--ink-900); line-height: 1.1; }
+.user-chip__role { font-size: .7rem; color: var(--ink-500); }
+
+.dropdown-menu {
+    border: 1px solid var(--ink-200);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-lg);
+    padding: .35rem;
+    font-size: .875rem;
+}
+
+.dropdown-item {
+    border-radius: var(--r-sm);
+    padding: .5rem .7rem;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--ink-700);
+    font-weight: 550;
+}
+
+.dropdown-item:hover { background: var(--ink-100); color: var(--ink-900); }

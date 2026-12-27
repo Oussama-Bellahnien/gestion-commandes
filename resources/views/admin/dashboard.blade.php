@@ -249,7 +249,7 @@
                                         <td class="cell-strong">{{ $order->reference }}</td>
                                         <td>
                                             <div class="d-flex align-items-center gap-2">
-                                                <span class="avatar avatar--sm">{{ $order->user?->initials ?? '?' }}</span>
+                                                <x-avatar :user="$order->user" size="sm" />
                                                 <span>{{ Str::limit($order->customer_name, 18) }}</span>
                                             </div>
                                         </td>

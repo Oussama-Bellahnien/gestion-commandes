@@ -76,9 +76,9 @@
             @auth
                 <div class="dropdown">
                     <button class="user-chip" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="avatar">{{ auth()->user()->initials }}</span>
+                        <x-avatar :user="auth()->user()" />
                         <span class="user-chip__text text-start d-none d-md-block">
-                            <span class="user-chip__name d-block">{{ Str::limit(auth()->user()->name, 16) }}</span>
+                            <span class="user-chip__name d-block">{{ auth()->user()->name }}</span>
                             <span class="user-chip__role">{{ auth()->user()->isAdmin() ? 'Administrateur' : 'Client' }}</span>
                         </span>
                     </button>
@@ -97,6 +97,7 @@
                             </li>
                         @endif
 
+                        <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person-badge"></i> Mon profil</a></li>
                         <li><a class="dropdown-item" href="{{ route('shop.orders.index') }}"><i class="bi bi-bag"></i> Mes commandes</a></li>
                         <li><a class="dropdown-item" href="{{ route('shop.cart.index') }}"><i class="bi bi-cart3"></i> Mon panier</a></li>
                         <li><hr class="dropdown-divider"></li>
